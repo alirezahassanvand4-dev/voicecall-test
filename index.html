@@ -1,1 +1,366 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#101018">
+  <title>Royal Mini App</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Tahoma, sans-serif;
+    }
+
+    body {
+      background: #101018;
+      color: #ffffff;
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+
+    header {
+      padding: 25px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #a77bff, #6036c9);
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .brand h2 {
+      font-size: 19px;
+    }
+
+    .brand p {
+      color: #9995a9;
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #29233d;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+    }
+
+    main {
+      padding: 10px 20px;
+    }
+
+    .welcome {
+      padding: 25px 20px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #35205e, #19152b);
+      border: 1px solid #554080;
+      margin-bottom: 25px;
+    }
+
+    .welcome small {
+      color: #c8b3ff;
+    }
+
+    .welcome h1 {
+      font-size: 25px;
+      margin: 15px 0 10px;
+    }
+
+    .welcome p {
+      color: #c1bbd1;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin: 25px 0 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .item {
+      background: #1b1b27;
+      border: 1px solid #30303e;
+      padding: 20px 14px;
+      border-radius: 17px;
+      min-height: 110px;
+    }
+
+    .item span {
+      font-size: 25px;
+    }
+
+    .item h3 {
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    .item p {
+      font-size: 11px;
+      color: #9995a9;
+      margin-top: 7px;
+    }
+
+    .status {
+      background: #1b1b27;
+      border: 1px solid #30303e;
+      border-radius: 16px;
+      padding: 17px;
+      margin-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .online {
+      color: #54d99a;
+      font-size: 12px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #181822;
+      border-top: 1px solid #30303e;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 5px calc(12px + env(safe-area-inset-bottom));
+      z-index: 10;
+    }
+
+    .nav button {
+      background: none;
+      border: none;
+      color: #858292;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 65px;
+    }
+
+    .nav button span {
+      font-size: 21px;
+    }
+
+    .nav button.active {
+      color: #b18aff;
+    }
+
+    .content-box {
+      background: #1b1b27;
+      border: 1px solid #30303e;
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 15px;
+      line-height: 2.2;
+    }
+
+    .content-box p {
+      color: #aaa6b7;
+      font-size: 13px;
+    }
+
+    .profile-name {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">R</div>
+    <div>
+      <h2>ROYAL APP</h2>
+      <p>نسل جدید ارتباطات</p>
+    </div>
+  </div>
+  <div class="avatar">👑</div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="page active">
+
+    <div class="welcome">
+      <small>به دنیای رویال خوش آمدید</small>
+      <h1>سلام، خوش آمدی 👋</h1>
+      <p>
+        اینجا مرکز اختصاصی خدمات و امکانات ماست.
+        دنیایی جدید با امکاناتی متفاوت.
+      </p>
+    </div>
+
+    <h2 class="section-title">دسترسی سریع</h2>
+
+    <div class="grid">
+      <div class="item">
+        <span>💬</span>
+        <h3>گفت‌وگو</h3>
+        <p>ارتباط با کاربران</p>
+      </div>
+
+      <div class="item">
+        <span>👥</span>
+        <h3>کاربران</h3>
+        <p>جامعه اعضای رویال</p>
+      </div>
+
+      <div class="item">
+        <span>🎧</span>
+        <h3>صوت و موسیقی</h3>
+        <p>امکانات صوتی</p>
+      </div>
+
+      <div class="item">
+        <span>⚙️</span>
+        <h3>تنظیمات</h3>
+        <p>مدیریت حساب</p>
+      </div>
+    </div>
+
+    <div class="status">
+      <div>
+        <h3>وضعیت برنامه</h3>
+        <p style="color:#9995a9;font-size:12px;margin-top:6px">
+          نسخه اولیه
+        </p>
+      </div>
+      <span class="online">● فعال</span>
+    </div>
+
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="page">
+    <h2 class="section-title">خدمات</h2>
+    <div class="content-box">
+      <h3>💬 سیستم گفت‌وگو</h3>
+      <p>این بخش در نسخه‌های بعدی توسعه پیدا می‌کند.</p>
+    </div>
+    <div class="content-box">
+      <h3>🎧 امکانات صوتی</h3>
+      <p>زیرساخت امکانات صوتی در آینده اضافه خواهد شد.</p>
+    </div>
+    <div class="content-box">
+      <h3>👥 مدیریت کاربران</h3>
+      <p>مدیریت و مشاهده اطلاعات اعضا.</p>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profile" class="page">
+    <h2 class="section-title">پروفایل من</h2>
+    <div class="content-box">
+      <div class="profile-name">👤 کاربر رویال</div>
+      <p>شناسه تلگرام: پس از اتصال ربات نمایش داده می‌شود.</p>
+      <p>وضعیت حساب: عضو</p>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settings" class="page">
+    <h2 class="section-title">تنظیمات</h2>
+    <div class="content-box">
+      <h3>⚙️ تنظیمات برنامه</h3>
+      <p>امکانات مدیریتی و تنظیمات شخصی در نسخه‌های بعدی اضافه می‌شوند.</p>
+    </div>
+    <div class="content-box">
+      <h3>ℹ️ درباره برنامه</h3>
+      <p>ROYAL APP - نسخه 1.0</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="nav">
+  <button class="active" onclick="showPage('home', this)">
+    <span>⌂</span>
+    خانه
+  </button>
+
+  <button onclick="showPage('services', this)">
+    <span>▦</span>
+    خدمات
+  </button>
+
+  <button onclick="showPage('profile', this)">
+    <span>◉</span>
+    پروفایل
+  </button>
+
+  <button onclick="showPage('settings', this)">
+    <span>⚙</span>
+    تنظیمات
+  </button>
+</nav>
+
+<script>
+  const tg = window.Telegram?.WebApp;
+
+  if (tg) {
+    tg.ready();
+    tg.expand();
+  }
+
+  function showPage(pageId, button) {
+    document.querySelectorAll('.page').forEach(page => {
+      page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    document.querySelectorAll('.nav button').forEach(btn => {
+      btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
