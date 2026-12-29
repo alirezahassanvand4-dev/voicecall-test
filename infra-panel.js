@@ -69,7 +69,12 @@
       root.replaceChildren(el("h2", "", "مدیریت زیرساخت صوتی"), ...projects.map((p) => card(p, reload)),
         button("＋ پروژه‌ی جدید", "", async () => box.replaceChildren(form(null, reload, note)), note), note, box);
     };
-    try { await reload(); } catch (e) { root.remove(); } // غیرمالک چیزی نمی‌بیند
+    // نسخه‌ی تست: علت خطا نمایش داده می‌شود
+    try {
+      await reload();
+    } catch (e) {
+      root.replaceChildren(el("h2", "", "مدیریت زیرساخت صوتی"), el("div", "sub", "بار نشد. کد خطا: " + (e.message || e)));
+    }
   }
   globalThis.RoyalInfra = { mount };
 })();
