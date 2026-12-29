@@ -1,0 +1,11 @@
+.vi{margin-top:22px}
+.vi-card{background:color-mix(in srgb,var(--s) 85%,transparent);border:1px solid color-mix(in srgb,var(--t) 12%,transparent);border-radius:16px;padding:12px;margin:10px 0;color:var(--t)}
+.vi-default{border-color:#9b6bff}
+.vi-head,.vi-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vi-bar{margin:10px 0 4px}
+.vi-bar .btn{padding:5px 11px;font-size:12px}
+.vi-dot{width:8px;height:8px;border-radius:50%;background:var(--m)}
+.vi-dot.on{background:var(--g);box-shadow:0 0 8px var(--g)}
+.vi-form{display:grid;gap:8px;margin-top:10px}
+.vi-form label{display:flex;gap:8px;align-items:center}
+.vi-form input[type=checkbox]{width:auto}
